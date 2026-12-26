@@ -1,0 +1,225 @@
+
+body{
+    background-color: rgb(138, 177, 170);
+    margin: 0px;
+}
+.nav{
+    background-color: rgb(121, 94, 5);
+    display: flex;
+    justify-content: space-between;
+    color: aliceblue;
+    width: 100%;
+    height: 80px;
+    padding: 15px;
+    align-items: center;
+}
+
+.test a{
+    color: aliceblue;
+    justify-content: space-between;
+    padding: 15px;
+    gap: 12px;
+}
+.Logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 0 6px;
+    
+    
+
+}
+.logo{
+    border-radius: 50%;
+    height: 60px;
+    
+}
+.title{
+  padding: 2%;
+  font-family: khmer os bokor ;
+  color: #190505;
+}
+
+* { box-sizing: border-box; }
+
+.animetion {
+  width: 100%;
+  height: 750px;
+  overflow: hidden;      /* ← សំខាន់បំផុត លាក់រូបដែលលើស */
+}
+
+.animetions {
+  display: flex;
+  height: 100%;
+  animation: slideLeft 10s ease-in-out infinite;
+}
+
+.animetions img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* កាត់រូបឲ្យពេញប្រអប់ មិនបំប្លែងរូបរាង */
+}
+
+@keyframes slideLeft {
+  0%, 26%   { transform: translateX(0%); }
+  33%, 59%  { transform: translateX(-100%); }
+  66%, 92%  { transform: translateX(-200%); }
+  100%      { transform: translateX(-300%); }
+}
+.shop{
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  color: #1a0505;
+  font-family: khmer os bokor ;
+  font-size: 15px;
+
+ 
+}
+
+
+.button{
+  padding: 10px 20px;
+  color: rgb(243, 236, 236);
+  background-color: blue;
+  font-size: large;
+  border: 1px solid black;
+  cursor:pointer;
+  border-radius: 30px;
+  
+  }
+  .button:hover{
+    background-color: red;
+    transition: 0.3s;
+  
+  }
+  .card-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    justify-content: center;
+  }
+
+  .card {
+    position: relative;
+    width: 250px;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.5s;
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(0,0,0,0.85));
+    opacity: 0;
+    transition: 0.5s;
+  }
+
+  .info {
+    position: absolute;
+    left: 0;
+    bottom: -100px;
+    width: 100%;
+    padding: 20px;
+    color: #fff;
+    opacity: 0;
+    transition: 0.5s;
+  }
+
+  .info h1 { font-size: 24px; margin-bottom: 8px; }
+  .info p  { font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+
+  .info button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #5b14e8;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .card:hover,
+  .card:hover img,
+  .card:hover .layer {
+    transform: scale(1.1);
+  }
+
+  .card:hover > .layer { opacity: 1; }
+
+  .card:hover > .info {
+    bottom: 0;
+    opacity: 1;
+  }
+
+  
+.footer{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin: 2%;
+}
+html, body { overflow-x: hidden; max-width: 100%; }
+
+@media (max-width: 600px) {
+
+  nav { height: auto; padding: 10px; }
+  .title h1 { font-size: 22px; }
+
+  /* Slider */
+
+  /* ២កាតក្នុងមួយជួរ */
+  .card-group { gap: 12px; padding: 10px; }
+  .card {
+    width: calc(50% - 6px);
+    height: 260px;
+    border-radius: 14px;
+  }
+
+  /* ទូរស័ព្ទគ្មាន hover ដូច្នេះបង្ហាញប៊ូតុងជានិច្ច */
+  .card .layer { opacity: 1; }
+  .card .info  { bottom: 0; opacity: 1; padding: 10px; }
+  .info h1 { font-size: 16px; }
+  .info p  { display: none; }
+  .info .button { padding: 6px 12px; font-size: 14px; }
+
+  /* បិទ effect ពង្រីក/ព្រាល */
+  .card:hover, .card:hover img, .card:hover .layer { transform: none; }
+  .card-group:hover > .card:not(:hover) { filter: none; }
+
+  .shop { font-size: 13px; padding: 12px 20px; }
+}
+@media (max-width: 600px) {
+
+  /* Menu ឲ្យនៅមួយជួរ */
+  nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    padding: 8px 10px;
+  }
+  .Logo { gap: 8px; }
+  .logo { height: 36px; width: 36px; object-fit: cover; }
+  .Logo h2 { font-size: 14px; margin: 0; }
+  .test { display: flex; gap: 8px; white-space: nowrap; }
+  .test a { padding: 4px; font-size: 13px; }
+
+  /* Slider បង្ហាញរូបពេញ មិនកាត់ */
+  .animetion { height: auto; }
+  .animetions img {
+    height: auto;
+    object-fit: contain;
+  }
+}
